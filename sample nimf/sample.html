@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nippon India Mutual Funds</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #f7f7f7;
+        }
+        header {
+            background-color: #002f6c;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        nav {
+            background-color: #0055a5;
+            overflow: hidden;
+        }
+        nav a {
+            float: left;
+            display: block;
+            color: white;
+            text-align: center;
+            padding: 14px 20px;
+            text-decoration: none;
+        }
+        nav a:hover {
+            background-color: #003366;
+        }
+        main {
+            padding: 20px;
+        }
+        section {
+            margin-bottom: 30px;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+        }
+        h2 {
+            color: #002f6c;
+        }
+        footer {
+            background-color: #002f6c;
+            color: white;
+            text-align: center;
+            padding: 10px;
+        }
+        .fund-card {
+            border: 1px solid #ddd;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+        }
+        .fund-card h3 {
+            margin-top: 0;
+            color: #0055a5;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: center;
+        }
+        th {
+            background-color: #0055a5;
+            color: white;
+        }
+        input[type="number"] {
+            padding: 5px;
+            width: 100px;
+            margin-right: 10px;
+        }
+        button {
+            padding: 6px 12px;
+            background-color: #0055a5;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #003366;
+        }
+        .calculator-result {
+            margin-top: 10px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Nippon India Mutual Funds</h1>
+</header>
+
+<nav>
+    <a href="#overview">Overview</a>
+    <a href="#funds">Funds</a>
+    <a href="#performance">Performance</a>
+    <a href="#calculator">Calculator</a>
+    <a href="#contact">Contact</a>
+</nav>
+
+<main>
+    <section id="overview">
+        <h2>About Nippon India Mutual Funds</h2>
+        <p>Nippon India Mutual Fund offers a wide range of investment options for investors. Our goal is to help you grow your wealth with a variety of equity, debt, and hybrid funds.</p>
+    </section>
+
+    <section id="funds">
+        <h2>Our Popular Funds</h2>
+
+        <div class="fund-card">
+            <h3>Nippon India Large Cap Fund</h3>
+            <p>Focuses on investing in large-cap companies with potential for long-term growth.</p>
+        </div>
+
+        <div class="fund-card">
+            <h3>Nippon India Small Cap Fund</h3>
+            <p>Targets small-cap companies with high growth potential and moderate risk.</p>
+        </div>
+
+        <div class="fund-card">
+            <h3>Nippon India Balanced Advantage Fund</h3>
+            <p>Hybrid fund with dynamic asset allocation between equity and debt for steady returns.</p>
+        </div>
+    </section>
+
+    <section id="performance">
+        <h2>Fund Performance (Annual Returns)</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Fund Name</th>
+                    <th>1 Year</th>
+                    <th>3 Year</th>
+                    <th>5 Year</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Nippon India Large Cap Fund</td>
+                    <td>12.5%</td>
+                    <td>10.8%</td>
+                    <td>11.2%</td>
+                </tr>
+                <tr>
+                    <td>Nippon India Small Cap Fund</td>
+                    <td>18.2%</td>
+                    <td>14.5%</td>
+                    <td>15.0%</td>
+                </tr>
+                <tr>
+                    <td>Nippon India Balanced Advantage Fund</td>
+                    <td>10.0%</td>
+                    <td>9.5%</td>
+                    <td>9.8%</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section id="calculator">
+        <h2>Simple Investment Calculator</h2>
+        <p>Enter your investment amount and expected annual return (%) to estimate future value after n years.</p>
+        <input type="number" id="amount" placeholder="Amount" />
+        <input type="number" id="rate" placeholder="Annual Return %" />
+        <input type="number" id="years" placeholder="Years" />
+        <button onclick="calculateInvestment()">Calculate</button>
+        <div class="calculator-result" id="result"></div>
+    </section>
+
+    <section id="contact">
+        <h2>Contact Us</h2>
+        <p>Email: info@nipponindiamf.com</p>
+        <p>Phone: +91-22-1234-5678</p>
+        <p>Address: Nippon India Mutual Fund, Mumbai, India</p>
+    </section>
+</main>
+
+<footer>
+    <p>&copy; 2025 Nippon India Mutual Fund. All rights reserved.</p>
+</footer>
+
+<script>
+    function calculateInvestment() {
+        const amount = parseFloat(document.getElementById('amount').value);
+        const rate = parseFloat(document.getElementById('rate').value) / 100;
+        const years = parseInt(document.getElementById('years').value);
+
+        if (isNaN(amount) || isNaN(rate) || isNaN(years)) {
+            document.getElementById('result').innerText = "Please enter valid numbers.";
+            return;
+        }
+
+        const futureValue = amount * Math.pow(1 + rate, years);
+        document.getElementById('result').innerText = 
+            `Estimated Value after ${years} years: ₹${futureValue.toFixed(2)}`;
+    }
+</script>
+
+</body>
+</html>
